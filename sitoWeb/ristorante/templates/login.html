@@ -1,0 +1,43 @@
+{% extends 'master.html' %}
+{% block title %}Login{% endblock title %}
+
+{% block content %}
+
+<div class="container">
+    <h2 class="text-center mb-4">Login </h2>
+
+    {% comment %}mostra errorori {% endcomment %}
+    {% if messages %}
+    <div class="alert alert-danger">
+        {% for message in messages %}
+        <p>{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="username" class="form-label">username:</label>
+            <input type="text" name="username" id="username" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">password:</label>
+            <input type="password" name="password" id="password" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Login</button>
+
+    </form>
+
+    <p class="text-center mt-2">Non hai un account?
+        <a href="{% url 'register' %}">Registrati</a>
+
+    </p>
+</div>
+
+{% endblock content %}
+
+
+

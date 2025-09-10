@@ -1,0 +1,59 @@
+{% extends 'master.html' %}
+{% block title %}Ordina{% endblock title %}
+
+{% block navbar %}
+  {% include "./navbar.html" %}
+{% endblock navbar %}
+
+{% block content %}
+{% comment %}Tabella dei prodotti{% endcomment %}
+<div class="container">
+    <h1 class="text-center">Riepilogo Prodotti</h1>
+    {% if carrello %}
+    <table class="table-border">
+        <thead>
+            <tr>
+                <th>IMMAGINE</th>
+                <th>NOME PIATTO</th>
+                <th>PREZZO</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for piatto in carrello %}
+            <tr>
+                <td>
+                    <img src="{{ piatto.immagine }}" alt="{{ piatto.name }}" width="50pxpx"
+                    height="50px"> </td>
+                    <td>{{ piatto.name }}</td>
+                    <td>{{ piatto.price }}</td>
+                </tr>
+                 {% endfor %}
+                 <tr>
+                    <td>TOTALE</td>
+                    <td></td>
+                    <td>{{ totale }} </td>
+                 </tr>
+                </tbody>
+
+            </table>
+            {% if user.is_authenticated %}
+            <div class="text-center mt-4">
+                <a href="{% url 'paga' %}" class="btn btn-success">Paga</a>
+            </div>
+            {% else %}
+             <p class="text-center">Accedi o Registrati per ORDINARE i nostri piatti</p>
+             {% endif %}
+
+             {% else %}
+             <p class="text-center text-warning">Il carrello è vuoto. Aggiungi un prodotto</p>
+             {% endif %}
+
+             
+        </div>
+
+        {% endblock content %}
+
+
+
+

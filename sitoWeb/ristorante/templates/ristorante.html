@@ -1,0 +1,43 @@
+{% extends "master.html" %}
+{% block title %}
+Ristorante 
+{% endblock title %}
+
+{% block navbar %}
+  {% include "navbar.html" %}
+{% endblock navbar %}
+
+{% block content%}
+<div class="container text-center">
+    <h1> Ristorante cucina di Mariupol</h1>
+    {% if user.is_authenticated %}
+      <p> Benvenuto: {{ user.username }} Esplora i nostri piatti...</p>
+    {% else %}
+      <p> Accedi o Registrati per ordinare i nostri piatti</p>
+    {% endif %}
+
+    <a href="{% url 'visualizza_carrello' %}" type="button" class="btn btn-primary">Ordina</a>
+    <a href="{% url 'contattaci' %}" type="button" class="btn btn-secondary">Contattaci</a>
+</div>
+
+{% comment %} Creazione delle card {% endcomment %}
+<div class="container card-margin-top">
+    <div class="row">
+        {% comment %} ciclo for per estrarre tutte le card {% endcomment %}
+    {% for piatto in piatti %}
+    <div class="col-sm card-margin-top">
+        <div class="card" style="width: 180px;">
+            <img src="{{ piatto.immagine.url }}" alt={{ piatto.name }} class="card-img-top">
+            <div class="card-body">
+                <h3 class="card-title">{{ piatto.name }}</h3>
+                <p class="card-text">{{ piatto.description }}</p>
+                <a href="{% url 'aggiungi_al_carrello' piatto.id %}" type="button" class="btn btn-primary">Acquista {{ piatto.price }}</a>
+            </div>
+        </div>
+    </div>
+ {% endfor %}
+ </div>
+</div>
+
+{% endblock content %}
+
